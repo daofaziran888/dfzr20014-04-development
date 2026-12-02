@@ -474,7 +474,7 @@ class CargoAuditInput(Intake):
 
 
 class InsuranceInput(Intake):
-    '货主在货值保险中核对货值金额和保费费率，由负责人执行确认投保。'
+    '货主在货值保险中核对货值金额和保费费率，由负责人执行确认投保；承保范围含保额、生效区间与承保车辆。'
     field_1: str = Field(
         alias='运单号',
         min_length=1,
@@ -505,6 +505,30 @@ class InsuranceInput(Intake):
     )
     field_8: str | None = Field(
         alias='备注说明',
+        default=None,
+    )
+    field_9: str | None = Field(
+        alias='保额',
+        default=None,
+        description='保单赔付上限，须不小于货值金额；缺省按足额投保处理',
+    )
+    field_10: str | None = Field(
+        alias='生效开始',
+        default=None,
+        description='保单生效起点，YYYY-MM-DD HH:MM，含端点',
+    )
+    field_11: str | None = Field(
+        alias='生效结束',
+        default=None,
+        description='保单生效终点，YYYY-MM-DD HH:MM，含端点',
+    )
+    field_12: str | None = Field(
+        alias='承保车辆',
+        default=None,
+        description='保单认可的实际车辆号牌，多个以顿号/逗号分隔',
+    )
+    field_13: str | None = Field(
+        alias='承保承运商',
         default=None,
     )
 

@@ -16,6 +16,7 @@ from app.services.rating import RatingService
 from app.services.route import RouteService
 from app.services.cargo_audit import CargoAuditService
 from app.services.insurance import InsuranceService
+from app.services.underwrite import UnderwriteService
 from app.services.contract_ship import ContractShipService
 from app.services.return_goods import ReturnGoodsService
 from app.services.performance import PerformanceService
@@ -36,6 +37,10 @@ SERVICES: dict[str, BaseModuleService] = {
     "route": RouteService(),
     "cargo_audit": CargoAuditService(),
     "insurance": InsuranceService(),
+    "underwrite": UnderwriteService(),
+    # 同义模块别名：承保发车判定 / 发车核验，共用同一领域服务与数据。
+    "underwriting": UnderwriteService(),
+    "departure": UnderwriteService(),
     "contract_ship": ContractShipService(),
     "return_goods": ReturnGoodsService(),
     "performance": PerformanceService(),
